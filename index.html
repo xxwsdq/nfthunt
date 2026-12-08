@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10131d"><title>NFT Hunter</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><div><div class="eyebrow">TELEGRAM NFT SCANNER</div><h1>NFT <span>HUNTER</span></h1></div><div class="avatar" id="avatar">NH</div></header>
+    <div class="notice" id="notice">Подключи Supabase и открой приложение через своего Telegram-бота.</div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="search">Поиск</button><button class="tab" data-tab="lots">Мои лоты <b id="lot-count">0</b></button><button class="tab" data-tab="profile">Профиль</button><button class="tab" data-tab="settings">Настройки</button>
+    </nav>
+    <main>
+      <section class="panel active" id="panel-search">
+        <div class="section-head"><div><div class="eyebrow">DISCOVERY</div><h2>Поиск владельцев</h2></div><span class="pill" id="result-count">0 найдено</span></div>
+        <div class="filters card">
+          <label>Максимальная цена, GRAM <div class="range-row"><input id="max-price" type="range" min="0.1" max="20" step="0.1" value="20"><strong id="price-value">20</strong></div></label>
+          <label>Коллекция<select id="collection"><option value="">Все коллекции</option></select></label>
+          <label>Модель<input id="model" placeholder="Например, Onyx Black"></label>
+          <div class="checkline"><input id="only-free" type="checkbox" checked><label for="only-free">Показывать только свободные лоты</label></div>
+          <button class="primary" id="search-btn">Найти владельцев</button>
+        </div>
+        <div class="results-head"><h3>Результаты</h3><span class="muted" id="search-state">Ожидают поиска</span></div>
+        <div id="results" class="results empty-state">Здесь появятся публичные карточки пользователей, которые сами добавили свои NFT в каталог.</div>
+      </section>
+      <section class="panel" id="panel-lots"><div class="section-head"><div><div class="eyebrow">RESERVATIONS</div><h2>Мои лоты</h2></div></div><div id="my-lots" class="results empty-state">Пока нет занятых лотов.</div></section>
+      <section class="panel" id="panel-profile">
+        <div class="section-head"><div><div class="eyebrow">YOUR ACCOUNT</div><h2>Профиль</h2></div></div>
+        <div class="card profile-card"><div class="profile-top"><div class="big-avatar" id="profile-avatar">?</div><div><h3 id="profile-name">Гость</h3><p class="muted" id="profile-username">Открой Mini App через Telegram</p></div></div>
+          <div class="checkline"><input id="ru-confirm" type="checkbox"><label for="ru-confirm">Подтверждаю, что предпочитаю русский язык</label></div>
+          <p class="hint">В каталог попадают только пользователи, которые сами согласились показывать здесь свои NFT.</p><button class="primary" id="save-profile">Сохранить профиль</button></div>
+        <div class="card add-card"><h3>Добавить свой NFT</h3><p class="hint">Указывай только свои подарки и проверяй цену перед публикацией.</p>
+          <label>Коллекция<input id="nft-collection" placeholder="Например, Lunar Snake"></label><label>Модель<input id="nft-model" placeholder="Название модели"></label><label>Цена, GRAM<input id="nft-price" type="number" min="0.01" max="20" step="0.01" placeholder="До 20"></label><label>Ссылка на подарок (необязательно)<input id="nft-url" placeholder="https://t.me/nft/..."></label><button class="secondary" id="add-nft">Опубликовать NFT</button></div>
+      </section>
+      <section class="panel" id="panel-settings"><div class="section-head"><div><div class="eyebrow">PREFERENCES</div><h2>Настройки</h2></div></div><div class="card"><label>Срок занятия лота<select id="lease"><option value="15">15 минут</option><option value="30" selected>30 минут</option><option value="60">1 час</option><option value="180">3 часа</option></select></label><p class="hint">Занятый лот скрывается из общего поиска для всех остальных пользователей до освобождения или окончания срока.</p><div class="divider"></div><p class="hint">Источник данных: добровольный каталог участников NFT Hunter. Приложение не сканирует Telegram и не может находить пользователей, которые не зарегистрировались и не добавили свои подарки.</p></div></section>
+    </main>
+    <footer> NFT HUNTER <span>•</span> COMMUNITY DIRECTORY</footer>
+  </div>
+  <script src="app.js"></script>
+</body></html>
